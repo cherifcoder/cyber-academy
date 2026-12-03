@@ -31,6 +31,7 @@ export const BADGES = [
   { id: 'bluetooth', name: "Explorateur Bluetooth", icon: '📶', desc: "Module 32 validé : BR/EDR, BLE et GATT cartographiés.", hint: "Validez le module 32 (sécurité Bluetooth).", test: (s) => !!s.completed.m32 },
   { id: 'radio', name: "Oreille radio", icon: '📡', desc: "Module 33 validé : SDR, spectre et banc RF maîtrisés.", hint: "Validez le module 33 (sécurité radio).", test: (s) => !!s.completed.m33 },
   { id: 'audio', name: "Gardien du son", icon: '🎧', desc: "Module 34 validé : casques TWS et audio sans fil analysés.", hint: "Validez le module 34 (écouteurs connectés).", test: (s) => !!s.completed.m34 },
+  { id: 'artex', name: "Pilote d'agents", icon: '🤖', desc: "Module 35 validé : ARTEX installé, cadré et piloté en lab.", hint: "Validez le module 35 (ARTEX).", test: (s) => !!s.completed.m35 },
 
   { id: 'sans-faute', name: "Sans faute", icon: '🎯', desc: "Un quiz réussi à 100 %.", hint: "Obtenez 100 % à un quiz.", test: (s) => Object.values(s.quizzes).some((q) => q.total > 0 && q.best === q.total) },
 

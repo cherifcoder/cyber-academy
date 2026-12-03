@@ -21,7 +21,7 @@ Plateforme d'apprentissage interactive entièrement en français, consacrée au 
 
 ## Fonctionnalités
 
-- **Parcours structuré** — 34 modules progressifs avec objectifs, blocs pédagogiques, quiz par module et validation par seuil de 70 %. Les modules 32 à 34 ajoutent 30 exercices interactifs de saisie de commandes, 30 labs guidés et 30 CTF détaillés.
+- **Parcours structuré** — 35 modules progressifs avec objectifs, blocs pédagogiques, quiz par module et validation par seuil de 70 %. Les modules 32 à 35 ajoutent 40 exercices interactifs de saisie de commandes, 40 labs guidés et 40 CTF détaillés. Le module 35 documente ARTEX (pentest autonome multi-agents) : phases, installation complète, configuration, sauvegardes et pilotage en lab.
 - **Fondamentaux réseau** — 2 modules dédiés (ports, DNS, TCP/IP, couches OSI, DHCP, NAT, adressage IPv4/IPv6, masques, CIDR, sous-réseaux et VLSM), expliqués avec des analogies accessibles aux non-informaticiens.
 - **Fondamentaux Linux** — 2 modules dédiés (shell, arborescence, fichiers, pipes, processus, services, disques, utilisateurs, groupes, permissions, SUID et ACL).
 - **Modules Capture The Flag** — 4 parcours guidés pas à pas (application web, WordPress, injection SQL, élévation de privilèges Linux) avec flags, preuves, exercices et remédiation, plus 5 challenges IP/MAC/IMEI dans le module 17 et 30 CTF sans fil (10 Bluetooth, 10 radio, 10 audio) dans les modules 32 à 34.
@@ -76,7 +76,7 @@ Chaque module sans fil contient : un cours structuré avec tableaux, glossaires,
 │       ├── store.js       # État, progression, XP, badges, LocalStorage
 │       ├── ui.js          # Helpers UI, toasts, modales, copie, impression
 │       ├── cvss.js        # Calcul CVSS v3.1 (formule officielle)
-│       ├── data/          # Contenu pédagogique (m1–m34), quiz, outils, flashcards, badges
+│       ├── data/          # Contenu pédagogique (m1–m35), quiz, outils, flashcards, badges
 │       └── views/         # Vues (dashboard, module, quiz, labs, toolbox, flashcards, badges, certificate, report)
 ```
 

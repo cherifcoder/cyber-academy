@@ -1,4 +1,4 @@
-export const DECKS = ['Tous', 'Terminologie', 'HTTP & en-têtes', 'Codes de statut', 'OWASP', 'Outils', 'Défense', 'Identité réseau', 'Sans fil & RF'];
+export const DECKS = ['Tous', 'Terminologie', 'HTTP & en-têtes', 'Codes de statut', 'OWASP', 'Outils', 'Défense', 'Identité réseau', 'Sans fil & RF', 'ARTEX & agents'];
 
 export const FLASHCARDS = [
   { deck: 'Terminologie', q: "Pentest", a: "Test d'intrusion autorisé, planifié et documenté, visant à évaluer la sécurité d'un système. La technique peut être identique à celle d'un attaquant ; seuls le consentement, le périmètre et la finalité changent." },
@@ -87,6 +87,18 @@ export const FLASHCARDS = [
   { deck: 'Sans fil & RF', q: "Rolling code", a: "Code changeant à chaque émission. Empêche la relecture d'une trame capturée. Un identifiant fixe ou une trame identique à chaque appui révèle son absence." },
   { deck: 'Sans fil & RF', q: "Duty cycle", a: "Fraction de temps pendant laquelle un appareil émet. Limité par la réglementation SRD/ISM (ETSI, FCC) ; à vérifier lors de l'analyse d'un capteur." },
   { deck: 'Sans fil & RF', q: "Preuve RF/BT", a: "Capture horodatée + métadonnées (fréquence, gain, sample rate, matériel) + empreinte SHA-256. Jamais de contenu vocal ou de données personnelles." },
-  { deck: 'Sans fil & RF', q: "Brouillage", a: "Émission destinée à empêcher la réception. Interdit hors banc blindé et autorisation réglementaire. À remplacer par une analyse passive et une voie légale." }
+  { deck: 'Sans fil & RF', q: "Brouillage", a: "Émission destinée à empêcher la réception. Interdit hors banc blindé et autorisation réglementaire. À remplacer par une analyse passive et une voie légale." },
+
+  { deck: 'ARTEX & agents', q: "ARTEX", a: "Plateforme self-hosted de pentest autonome multi-agents (AGPL-3.0) : un planner décompose un objectif, des workers exécutent des outils, et les preuves sont reliées aux graphes d'assets et d'exploration." },
+  { deck: 'ARTEX & agents', q: "Graphe d'assets vs graphe d'exploration", a: "Le graphe d'assets décrit ce qui existe (domaines, IP, services, endpoints) et est partagé entre tâches. Le graphe d'exploration est propre à une tâche : intentions, faits, findings et raisonnement." },
+  { deck: 'ARTEX & agents', q: "Planner", a: "Rôle LLM qui lit la situation, juges les objectifs et dispatche des intents seulement lorsqu'il reste une direction non couverte. Chaque intent est un nœud auditable." },
+  { deck: 'ARTEX & agents', q: "Worker", a: "Agent qui réclame une intention, exécute les outils (shell, HTTP, navigateur selon configuration), puis réécrit faits, assets et findings dans les graphes." },
+  { deck: 'ARTEX & agents', q: "Proxy d'enregistrement", a: "Proxy MITM qui capture le trafic HTTP pour lier un finding aux requêtes/réponses exactes. Les preuves sont horodatées et archivées selon configuration." },
+  { deck: 'ARTEX & agents', q: "Garde-fous ARTEX", a: "Approbations humaines, règles d'interception (allow/ask/deny), argv-prefix rules, scope/deny gates, budgets tokens/tours, gouverneur d'egress et cadrage des sorties d'outils comme non fiables." },
+  { deck: 'ARTEX & agents', q: "buildx", a: "Plugin Docker requis pour builder ARTEX depuis le checkout. Sans lui, le build échoue typiquement sur failed to parse platform. Installer docker-buildx-plugin ou docker-buildx." },
+  { deck: 'ARTEX & agents', q: "Setup token", a: "Token unique affiché au premier démarrage, utilisé sur /setup pour créer le compte initial. Ne protège que la première revendication ; ensuite, le mot de passe est utilisé." },
+  { deck: 'ARTEX & agents', q: "Overlay Desktop", a: "docker-compose.desktop.yml remplace les bind mounts de data/keys/skills par des volumes nommés afin que le test d'isolation d'ARTEX réussisse sous Docker Desktop / WSL2 /mnt/c." },
+  { deck: 'ARTEX & agents', q: "Sauvegarde ARTEX", a: "Sauvegarder ensemble le dump PostgreSQL, ./data et ./keys. Un dump sans les clés de chiffrement ne permet pas de restaurer les secrets scellés." },
+  { deck: 'ARTEX & agents', q: "Responsabilité humaine", a: "ARTEX ne remplace pas l'autorisation écrite, le scope, la revue des faux positifs ni la validation d'un finding critique avant diffusion." }
 ];
 

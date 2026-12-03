@@ -3976,6 +3976,108 @@ export const QUIZZES = {
           "explain": "On joint uniquement des preuves protocolaires et vérifiables, jamais de contenu vocal ou de données personnelles."
         }
       ]
+    },
+  "q35": {
+      "moduleId": "m35",
+      "title": "Évaluation — ARTEX : phases, installation et pilotage en lab",
+      "pass": 70,
+      "questions": [
+        {
+          "q": "Que représente le graphe d'assets dans ARTEX ?",
+          "options": [
+            "Les intentions exécutées par les workers",
+            "La source de vérité sur domaines, IP, services et endpoints",
+            "Le journal des approbations humaines",
+            "Le fichier de configuration du proxy"
+          ],
+          "answer": 1,
+          "explain": "Le graphe d'assets décrit ce qui existe et est partagé entre les tâches ; le graphe d'exploration décrit ce qui a été tenté."
+        },
+        {
+          "q": "Quel composant décompose un objectif en intentions ?",
+          "options": ["Le planner", "Le worker", "Le proxy MITM", "PostgreSQL"],
+          "answer": 0,
+          "explain": "Le planner lit le graphe d'exploration et dispatche des intents ; les workers les exécutent."
+        },
+        {
+          "q": "Quel plugin Docker est nécessaire pour le build depuis le checkout ?",
+          "options": ["compose v1", "buildx", "swarm", "machine"],
+          "answer": 1,
+          "explain": "Sans buildx, le build s'arrête souvent sur failed to parse platform."
+        },
+        {
+          "q": "Quelle commande génère une valeur aléatoire adaptée à ARTEX_RUNNER_TOKEN ?",
+          "options": ["openssl rand -hex 32", "docker compose ps", "nmap -sV", "curl /api/health"],
+          "answer": 0,
+          "explain": "openssl rand -hex 32 produit 64 caractères hexadécimaux."
+        },
+        {
+          "q": "Que vérifie curl -sS http://127.0.0.1:8787/api/health ?",
+          "options": [
+            "Le token de setup",
+            "La réponse API sans session",
+            "La version du noyau",
+            "Le nombre de workers actifs"
+          ],
+          "answer": 1,
+          "explain": "L'endpoint /api/health répond {'ok':true} sans authentification."
+        },
+        {
+          "q": "Pourquoi l'overlay docker-compose.desktop.yml est-il recommandé sur Docker Desktop ?",
+          "options": [
+            "Pour accélérer Internet",
+            "Pour remplacer les bind mounts par des volumes nommés et préserver l'isolation",
+            "Pour désactiver PostgreSQL",
+            "Pour exposer le port 8787 sur 0.0.0.0"
+          ],
+          "answer": 1,
+          "explain": "Les bind mounts Desktop ignorent les permissions POSIX et font échouer le self-test d'isolation."
+        },
+        {
+          "q": "Quelle phase doit précéder tout run ARTEX ?",
+          "options": [
+            "L'installation de nmap",
+            "Le cadrage écrit : scope, autorisation, exclusions et arrêt",
+            "L'ajout d'une clé API",
+            "La suppression des logs"
+          ],
+          "answer": 1,
+          "explain": "Le cadre légal et le périmètre écrit sont la première phase, avant tout déploiement ou test."
+        },
+        {
+          "q": "Quel ensemble doit être sauvegardé pour restaurer des secrets chiffrés ?",
+          "options": [
+            "Uniquement le dump SQL",
+            "Uniquement ./keys",
+            "Dump DB + data + keys",
+            "Uniquement docker-compose.yml"
+          ],
+          "answer": 2,
+          "explain": "Sans les clés et les données associées, un dump de base ne restaure pas les secrets scellés."
+        },
+        {
+          "q": "Quel réglage limite la dérive d'un agent autonome ?",
+          "options": [
+            "Augmenter les tokens à l'infini",
+            "Désactiver les approbations",
+            "Fixer des budgets et garder les approbations requises",
+            "Exposer l'UI sur Internet"
+          ],
+          "answer": 2,
+          "explain": "Budgets, scope et approbations humaines sont les freins essentiels."
+        },
+        {
+          "q": "Que faut-il faire avant de diffuser un finding critique ?",
+          "options": [
+            "Le publier immédiatement",
+            "Le valider manuellement avec ses preuves",
+            "Supprimer les captures",
+            "Changer la cible sans autorisation"
+          ],
+          "answer": 1,
+          "explain": "L'automatisation accélère la collecte ; la validation humaine reste obligatoire avant rapport externe."
+        }
+      ]
     }
 
 };

@@ -399,6 +399,19 @@ export const CHEATSHEET = [
     ],
     tips: ['URH fonctionne sur fichier : aucune émission.', 'Un sample rate erroné décale toutes les mesures.']
   },
+  {
+    id: 'artex', name: 'ARTEX', cat: 'Sans fil & RF (lab)', icon: '🤖',
+    desc: "Plateforme self-hosted de pentest autonome multi-agents : planner, workers, graphes liés, preuves trafic et garde-fous.À réserver aux missions autorisées et aux cibles de lab.",
+    install: 'git clone https://github.com/BaaRai/ARTEX.git && cd ARTEX && ./install.sh',
+    commands: [
+      { cmd: './install.sh', desc: 'Installation guidée (choisir all-Docker)' },
+      { cmd: 'docker compose up -d --build', desc: 'Démarrage manuel depuis le checkout' },
+      { cmd: 'docker compose ps', desc: 'État des services postgres et artex' },
+      { cmd: 'docker compose logs artex | grep "Setup token"', desc: 'Token de première connexion' },
+      { cmd: 'curl -sS http://127.0.0.1:8787/api/health', desc: 'Contrôle de santé sans session' }
+    ],
+    tips: ['Ne jamais exposer 8787 sur 0.0.0.0 sans reverse proxy ou firewall.', 'Sur Docker Desktop, utiliser docker-compose.desktop.yml pour préserver l’isolation.']
+  },
 ];
 
 export const HARDENING_CHECKLIST = [
